@@ -377,5 +377,16 @@ const PLAN={
     "convergences"
    ]
   }
+ ],
+ // Tri « Pour apprendre » : une mission n'utilise jamais une notion établie après elle. Chaque mission y est une fois, et une seule.
+ "parcours": [
+  ["Les outils de probabilité", ["gaussiens", "convergences", "esperance-cond", "information", "martingales", "densite"]],
+  ["Le brownien", ["brownien", "fabriquer-brownien", "reconnaitre", "transformations", "trajectoires", "markov", "gbm"]],
+  ["Intégrer contre un brownien", ["wiener", "retour-moyenne", "isometrie", "prolonger", "tendance-bruit", "local", "ito", "ito-general"]],
+  ["Un marché sans arbitrage", ["autofinancement", "arbitrage"]],
+  ["L'équation d'un prix", ["eds-bs", "point-fixe", "diffusion-markov"]],
+  ["Changer de probabilité, reproduire un payoff", ["girsanov", "novikov", "representation"]],
+  ["Black-Scholes", ["risque-neutre", "completude", "edp", "formule-bs", "grecques", "calculer", "volatilite"]],
+  ["La route discrète", ["arbre", "arbre-limite"]]
  ]
 };

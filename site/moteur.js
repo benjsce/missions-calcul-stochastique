@@ -8,7 +8,8 @@ const tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{l
 const css=n=>{const e=document.createElement('i');e.style.color=`var(${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 
 // ---------- état ----------
-const vide=()=>({m:{},err:[],act:{},maj:0,rev:{c:{},n:10,j:{d:0,n:0},u:null}});
+// tri = ordre de la Carte : '' par thème, 'apprendre' pour PLAN.parcours. Une ancienne progression n'a pas ce champ : elle s'ouvre par thème.
+const vide=()=>({tri:'',m:{},err:[],act:{},maj:0,rev:{c:{},n:10,j:{d:0,n:0},u:null}});
 let S=vide();
 const charge=d=>{if(d&&typeof d==='object'&&d.m&&typeof d.m==='object')S={...vide(),...d,rev:{...vide().rev,...d.rev}}};
 const ranger=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -107,17 +108,21 @@ const hero=()=>{const{c,w,h}=prep($('#bm'));const lo=Math.min(...heroB),hi=Math.
 
 // ---------- carte ----------
 const noeud=id=>PLAN.missions.find(x=>x.id===id);
+const apprendre=()=>S.tri==='apprendre',ordre=()=>apprendre()?PLAN.parcours.flatMap(p=>p[1]).map(noeud):PLAN.missions;
 const commence=id=>{const s=S.m[id];return s&&(s.pari!=null||s.pr>0||s.debut)};
 function carte(){
-  const pretes=PLAN.missions.filter(n=>M[n.id]),enc=pretes.filter(n=>commence(n.id)&&!S.m[n.id].fin),nv=pretes.filter(n=>!commence(n.id)&&!reussites(n.id).length);
+  const pretes=ordre().filter(n=>M[n.id]),enc=pretes.filter(n=>commence(n.id)&&!S.m[n.id].fin),nv=pretes.filter(n=>!commence(n.id)&&!reussites(n.id).length);
   const L=[...enc.map(n=>[n,'À continuer']),...nv.map(n=>[n,'À découvrir'])].slice(0,3),F=seance(),nb0=F.file.length;
   $('#seance').innerHTML=`<h2>Ta séance</h2><div class="se">${nb0?`<a href="#reviser" id="arev"><span>À réviser</span><b>${nb0} carte${nb0>1?'s':''}${F.papier?`, dont ${F.papier} à rédiger`:''}</b></a>`:''}${L.map(([n,t])=>`<a href="#${n.id}"><span>${t}</span><b>${n.t}</b></a>`).join('')||(nb0?'':'<p>Rien à refaire aujourd’hui.</p>')}</div>`;
   const nb=pretes.filter(n=>reussites(n.id).length).length;
   $('#depart').hidden=disque||plein(S);
   $('#compte').textContent=`${pretes.length} mission${pretes.length>1?'s':''} jouable${pretes.length>1?'s':''} sur ${PLAN.missions.length}, ${nb} réussie${nb>1?'s':''} sur papier.`;
-  $('#map').innerHTML=PLAN.mondes.map((t,m)=>!PLAN.missions.some(n=>n.m===m)?'':`<section><h3>${t}</h3><div class="g">${PLAN.missions.filter(n=>n.m===m).map(n=>{
+  $('#tri').innerHTML=`<h3 class="h" id="tril">Trier les missions</h3>${seg('tris',[['','Par thème'],['apprendre','Pour apprendre']],apprendre()?'apprendre':'')}<p>${apprendre()?'Suis les numéros : une mission n’utilise que des notions déjà vues avant elle.':'Aucun ordre imposé. « Utilise » indique ce qu’il vaut mieux avoir fait avant.'}</p>`;
+  $('#tris').setAttribute('role','group');$('#tris').setAttribute('aria-labelledby','tril');onseg('tris',k=>{S.tri=k;save();carte();$(`#tris [data-k="${k}"]`).focus({preventScroll:true})});
+  const rang=new Map(ordre().map((n,i)=>[n.id,i+1])),parties=apprendre()?PLAN.parcours.map(([t,L])=>[`${t} <small>${rang.get(L[0])} à ${rang.get(L.at(-1))}</small>`,L.map(noeud)]):PLAN.mondes.map((t,m)=>[t,PLAN.missions.filter(n=>n.m===m)]);
+  $('#map').innerHTML=parties.map(([t,L])=>!L.length?'':`<section><h3>${t}</h3><div class="g">${L.map(n=>{
     const ok=reussites(n.id).length,et=!M[n.id]?'Pas encore construite':aRevoir(n.id)?'À refaire aujourd’hui':ok?(prochaine(n.id)?`Réussie, à refaire le ${jour(prochaine(n.id))}`:'Réussie'):commence(n.id)?'En cours':'Jouer';
-    return `<button id="n-${n.id}" class="n ${M[n.id]?'go':'no'} ${ok&&!aRevoir(n.id)?'done':''}"><b>${n.t}</b><span>${n.q}</span>${n.dep.length?`<em>Utilise : ${n.dep.map(d=>noeud(d).t.toLowerCase()).join(', ')}</em>`:''}<i>${et}</i></button>`}).join('')}</div></section>`).join('');
+    return `<button id="n-${n.id}" class="n ${M[n.id]?'go':'no'} ${ok&&!aRevoir(n.id)?'done':''}"><b>${apprendre()?`<small>${rang.get(n.id)}.</small> `:''}${n.t}</b><span>${n.q}</span>${n.dep.length?`<em>Utilise : ${n.dep.map(d=>noeud(d).t.toLowerCase()).join(', ')}</em>`:''}<i>${et}</i></button>`}).join('')}</div></section>`).join('');
   tex($('#map'));
   PLAN.missions.forEach(n=>{const b=$('#n-'+n.id);b.onclick=()=>{if(M[n.id]){location.hash=n.id;return}document.querySelectorAll('.hi').forEach(e=>e.classList.remove('hi'));n.dep.forEach(d=>$('#n-'+d).classList.add('hi'))}});
 }
