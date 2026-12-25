@@ -1,0 +1,22 @@
+# Tout est ignoré par défaut. Seuls ces quatre éléments peuvent être publiés.
+/*
+!/.gitignore
+!/README.md
+!/.github/
+!/site/
+
+# Jamais, même à l'intérieur d'un dossier autorisé.
+.DS_Store
+sauvegarde/
+cours/
+docs/
+prive/
+.claude/
+node_modules/
+dist/
+CLAUDE.md
+*.pdf
+*.tex
+examen-*.js
+progression*.json
+missions-cs-*.json

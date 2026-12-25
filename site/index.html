@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Missions calcul stochastique</title>
+<meta name="description" content="S’entraîner au calcul stochastique par problèmes : prédire, manipuler, prouver, retirer des hypothèses, puis rédiger.">
+<meta name="claude:search" content="Site d'entraînement au calcul stochastique par problèmes, en français. Une carte de missions classées par chapitre, du brownien à Black-Scholes : on prédit, on manipule une simulation, on construit la preuve ligne par ligne, on retire des hypothèses, on retient, puis on rédige sur papier. Bandeau bleu pétrole, trajectoire brownienne corail. Aussi : cours interactif, quiz de preuves.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4450'/%3E%3Cpath d='M4 22l5-5 3 4 4-10 4 6 3-7 5 3' fill='none' stroke='%23ff7a5c' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><canvas id="bm" aria-hidden="true"></canvas><div class="w">
+<nav aria-label="Rubriques"><a href="#carte">Carte</a><a href="#reviser">Réviser</a><a href="#outils">Outils gagnés</a><a href="#carnet">Carnet</a></nav>
+<div id="ti"><h1>Le calcul stochastique par problèmes</h1><p>Chaque théorème est la réponse à une question. Ici, tu commences par la question, tu te trompes, et tu construis la réponse.</p></div>
+</div></header>
+<main>
+<section id="carte" class="w"><p id="depart" class="fb" hidden><b>Première visite ?</b> Tu pars de zéro. Ta progression reste dans ton navigateur : rien n’est envoyé, à personne. Si tu effaces les données du navigateur, elle disparaît. Tu peux la télécharger à tout moment dans le <a href="#carnet">Carnet</a>.</p><div id="seance"></div><h2>Choisis une question</h2><p>Aucun ordre imposé. <span id="compte"></span></p><div id="map"></div></section>
+<section id="mission" class="w" hidden></section>
+<section id="reviser" class="w" hidden></section>
+<section id="outils" class="w" hidden></section>
+<section id="carnet" class="w" hidden></section>
+</main>
+<footer class="w" id="avis"><p>Site personnel, non officiel. « Le poly » désigne le polycopié du cours <i>Stochastic Calculus, Applications in Finance</i> (M2 IRFA), dont ce site s’inspire. Il n’est pas distribué ici.</p></footer>
+<p id="alerte" role="status" hidden></p>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script src="plan.js"></script>
+<script src="moteur.js"></script>
+<!-- missions -->
+<script src="missions/wiener.js"></script>
+<script src="missions/isometrie.js"></script>
+<script src="missions/ito.js"></script>
+<script src="missions/girsanov.js"></script>
+<script src="missions/prolonger.js"></script>
+<script src="missions/tendance-bruit.js"></script>
+<script src="missions/local.js"></script>
+<script src="missions/ito-general.js"></script>
+<script src="missions/eds-bs.js"></script>
+<script src="missions/point-fixe.js"></script>
+<script src="missions/diffusion-markov.js"></script>
+<script src="missions/novikov.js"></script>
+<script src="missions/representation.js"></script>
+<script src="missions/autofinancement.js"></script>
+<script src="missions/arbitrage.js"></script>
+<!-- /missions -->
+<script>Missions.lancer()</script>
+</body></html>
